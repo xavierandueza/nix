@@ -112,6 +112,12 @@
     ];
   };
 
+  # Sets EDITOR in /etc/set-environment, so non-login shells (SSH, herdr panes) get nvim too.
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+  };
+
   environment.systemPackages = with pkgs; [
     vim
     wget
