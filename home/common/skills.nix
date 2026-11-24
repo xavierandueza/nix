@@ -49,5 +49,6 @@
       wayfinder \
       grilling \
       writing-for-agents
+    install_skills cloudflare/security-audit-skill '*'
   '';
 }
