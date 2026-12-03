@@ -85,6 +85,7 @@
             { "<leader>b", group = "buffer" },
             { "<leader>f", group = "file" },
             { "<leader>g", group = "git" },
+            { "<leader>m", group = "markdown" },
             { "<leader>n", group = "notifications" },
             { "<leader>s", group = "search/symbols" },
             { "<leader>y", group = "yank" },
@@ -245,6 +246,17 @@
         config = ''
           -- :LazyGit opens in a floating window over the current buffer by default
           vim.keymap.set("n", "<leader>gg", "<cmd>LazyGit<cr>", { desc = "LazyGit (floating)" })
+        '';
+      }
+      {
+        plugin = live-preview-nvim;
+        type = "lua";
+        config = ''
+          require("livepreview.config").set({
+            picker = "telescope",
+          })
+          vim.keymap.set("n", "<leader>mp", "<cmd>LivePreview start<cr>", { desc = "Preview in browser" })
+          vim.keymap.set("n", "<leader>mc", "<cmd>LivePreview close<cr>", { desc = "Close preview" })
         '';
       }
       # completion sources — loaded before nvim-cmp so it can find them

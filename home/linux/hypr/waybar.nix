@@ -1,9 +1,11 @@
-{ ... }:
+{ inputs, pkgs, ... }:
 
 {
   programs = {
     waybar = {
       enable = true;
+      # 0.15 sends legacy dispatch strings that Hyprland's Lua config rejects, breaking workspace clicks
+      package = inputs.nixpkgs-waybar.legacyPackages.${pkgs.stdenv.hostPlatform.system}.waybar;
       systemd.enable = true;
 
       settings = {
