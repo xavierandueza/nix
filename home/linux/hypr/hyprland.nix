@@ -12,6 +12,7 @@
       -- Application binds
       hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("ghostty"));
       hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("zen-beta"));
+      hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("ghostty -e yazi"));
       hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("hyprlauncher"));
       hl.bind("Print", hl.dsp.exec_cmd("grim -g \"$(slurp)\" -t ppm - | satty --filename -"));
 

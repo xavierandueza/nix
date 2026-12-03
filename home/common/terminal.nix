@@ -39,6 +39,11 @@
     ripgrep.enable = true;
     bottom.enable = true;
 
+    yazi = {
+      enable = true;
+      enableBashIntegration = true;
+    };
+
     atuin = {
       enable = true;
       enableBashIntegration = true;

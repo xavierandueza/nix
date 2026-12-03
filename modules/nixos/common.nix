@@ -24,6 +24,9 @@
   programs.hyprland.enable = true;
   security.pam.services.hyprlock = { };
 
+  # Trash, mounts and network locations for Nautilus
+  services.gvfs.enable = true;
+
   services.greetd = {
     enable = true;
     settings.default_session = {

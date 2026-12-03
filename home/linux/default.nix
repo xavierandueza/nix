@@ -3,6 +3,8 @@
 {
   imports = [
     ./hypr
+    ./imv.nix
+    ./nautilus.nix
     ./screenshot.nix
     ./terminal.nix
     ./voxtype.nix
@@ -19,6 +21,9 @@
     pkgs.slack
     pkgs.discord
   ];
+
+  # Home Manager owns mimeapps.list, so keep the handler Slack registered itself
+  xdg.mimeApps.defaultApplications."x-scheme-handler/slack" = "slack.desktop";
 
   fonts.fontconfig.enable = true;
 

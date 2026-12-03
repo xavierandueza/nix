@@ -24,7 +24,6 @@
 
   home.packages = with pkgs; [
     (import ../../packages/anarlog.nix { inherit pkgs; })
-    yazi
     colima
     docker # the CLI only — the daemon lives inside colima's VM
     docker-compose # Normal docker doesn't include the code from here
