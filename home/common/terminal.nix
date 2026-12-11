@@ -5,6 +5,7 @@
     pkgs.charm-freeze
     pkgs.jq
     pkgs.lsof
+    pkgs.imagemagick
   ];
 
   programs = {
