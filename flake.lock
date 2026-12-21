@@ -3,11 +3,11 @@
     "agents": {
       "flake": false,
       "locked": {
-        "lastModified": 1795307262,
-        "narHash": "sha256-4Yk44cxrPp6N5QQBN0jztjCvGM9e+iKJbdi1jENB+7I=",
+        "lastModified": 1795057636,
+        "narHash": "sha256-sgiAEVV+zqmEchgeM6LcstS3rdIYCk1s5mtTb91sYMA=",
         "owner": "xavierandueza",
         "repo": "agents",
-        "rev": "4c8c01d09fbb33fbd049509135ec40de0ef95690",
+        "rev": "d09a85e304f2cf3bf45679b5c012b0c1c0daea3d",
         "type": "github"
       },
       "original": {
@@ -533,11 +533,11 @@
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64"
       },
       "locked": {
-        "lastModified": 1791408813,
-        "narHash": "sha256-lwjspkMGrW+8Fl/yBEDEFsHZJA57OKOhmVQmi6zfej4=",
+        "lastModified": 1797026322,
+        "narHash": "sha256-ip/MzyjVi29f2MoYCYYPIN3UpeUmAElD2U7D/h5A6KE=",
         "owner": "earendil-works",
         "repo": "pi",
-        "rev": "abe508e1b89912adde45528136c3221eb69acdd7",
+        "rev": "23b38e60d3506a7fefc2b31db65e680f4d7a8350",
         "type": "github"
       },
       "original": {
