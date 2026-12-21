@@ -12,7 +12,7 @@ let
     "npm:context-mode"
     "npm:@narumitw/pi-stamp"
     "npm:@gotgenes/pi-subagents@23.2.0"
-    "npm:pi-claude-bridge"
+    "npm:pi-claude-bridge@0.13.3"
   ];
 
   # Extension tools require explicit names; only MCP entries support wildcards.
@@ -65,10 +65,7 @@ let
       claude-haiku-5-5 = workerLimits;
     };
     openai = {
-      # Codex's real window is 272K, so it can't share Opus's 320K cap.
-      "gpt-6.1-sol" = mainLimits // {
-        contextWindow = 272000;
-      };
+      "gpt-6.3-astra" = mainLimits;
       gpt-6-luna = workerLimits;
     };
   };
@@ -206,8 +203,8 @@ in
 
     if ${pkgs.jq}/bin/jq \
       --argjson overrides '${builtins.toJSON compactionOverrides}' \
-      '.defaultProvider = "claude-bridge"
-        | .defaultModel = "claude-opus-5-5"
+      '.defaultProvider = "openai"
+        | .defaultModel = "gpt-6.3-astra"
         | .defaultThinkingLevel = "high"
         | .compaction.modelOverrides = $overrides' \
       "$settingsFile" > "$tempFile"; then
