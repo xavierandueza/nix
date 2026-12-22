@@ -115,6 +115,9 @@
     ];
   };
 
+  # Home Manager's sessionPath only reaches login shells; herdr panes aren't.
+  environment.localBinInPath = true;
+
   # Sets EDITOR in /etc/set-environment, so non-login shells (SSH, herdr panes) get nvim too.
   programs.neovim = {
     enable = true;
