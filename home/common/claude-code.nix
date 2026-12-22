@@ -1,4 +1,9 @@
-{ pkgs, osConfig, ... }:
+{
+  pkgs,
+  inputs,
+  osConfig,
+  ...
+}:
 {
   home.sessionPath = [ "$HOME/.local/bin" ];
 
@@ -17,7 +22,7 @@
         *) echo "Expected a Claude subscription setup-token, not an API key" >&2; exit 1 ;;
       esac
       export CLAUDE_CODE_OAUTH_TOKEN="$token"
-      exec ${pkgs.claude-code}/bin/claude "$@"
+      exec ${inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code}/bin/claude "$@"
     '';
   };
 }
