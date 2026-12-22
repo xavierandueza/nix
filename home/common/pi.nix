@@ -61,12 +61,12 @@ let
   # Cap model context windows for models I use
   contextLimits = {
     claude-bridge = {
-      claude-opus-5-5 = mainLimits;
+      claude-opus-5-6 = mainLimits;
+      claude-sonnet-5-6 = mainLimits;
       claude-haiku-5-5 = workerLimits;
     };
     openai = {
       "gpt-6.3-astra" = mainLimits;
-      gpt-6-luna = workerLimits;
     };
   };
 
@@ -159,7 +159,7 @@ in
     description: Codebase exploration and understanding
     display_name: Explore
     tools: ${builtins.toJSON subagentTools}
-    model: claude-bridge/claude-haiku-5-5
+    model: claude-bridge/claude-sonnet-5-6
     thinking: xhigh
     prompt_mode: append
     inherit_context: false
@@ -203,9 +203,9 @@ in
 
     if ${pkgs.jq}/bin/jq \
       --argjson overrides '${builtins.toJSON compactionOverrides}' \
-      '.defaultProvider = "openai"
-        | .defaultModel = "gpt-6.3-astra"
-        | .defaultThinkingLevel = "high"
+      '.defaultProvider = "claude-bridge"
+        | .defaultModel = "claude-opus-5-6"
+        | .defaultThinkingLevel = "xhigh"
         | .compaction.modelOverrides = $overrides' \
       "$settingsFile" > "$tempFile"; then
       ${pkgs.coreutils}/bin/mv "$tempFile" "$settingsFile"
