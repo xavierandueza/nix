@@ -3,11 +3,11 @@
     "agents": {
       "flake": false,
       "locked": {
-        "lastModified": 1797903512,
-        "narHash": "sha256-jpMMU4RcwSzAWhKSPmyTAXMgUkBdjNv/rtvD+uPYBik=",
+        "lastModified": 1797916684,
+        "narHash": "sha256-eJ7A5jOw/pZnZrqfqbQ+E9qMPNlthmyxa306hjapba8=",
         "owner": "xavierandueza",
         "repo": "agents",
-        "rev": "e9577fa76ded026f0eaed3dbcabb0f27e8efd8b7",
+        "rev": "d5cc0437a6f4473a91828e1629ff3696313a7494",
         "type": "github"
       },
       "original": {
