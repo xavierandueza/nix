@@ -16,12 +16,6 @@
   home.homeDirectory = "/Users/xavier";
   home.stateVersion = "24.11"; # set once, don't bump casually
 
-  home.sessionVariables = {
-    # Disable pi's context-mode's MCP server idle self-shutdown
-    # Causes annoying ui issues
-    CONTEXT_MODE_BRIDGE_IDLE_MS = "0";
-  };
-
   home.packages = with pkgs; [
     (import ../../packages/anarlog.nix { inherit pkgs; })
     colima
