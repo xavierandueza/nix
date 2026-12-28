@@ -6,6 +6,7 @@
   nodejs_22,
   autoPatchelfHook,
   stdenv,
+  libxcb,
   jit ? false,
 }:
 let
@@ -36,7 +37,10 @@ stdenvNoCC.mkDerivation {
     makeWrapper
   ]
   ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
-  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
+    stdenv.cc.cc.lib
+    libxcb
+  ];
   dontStrip = true;
 
   installPhase = ''
