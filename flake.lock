@@ -287,11 +287,11 @@
     "loops": {
       "flake": false,
       "locked": {
-        "lastModified": 1794278882,
-        "narHash": "sha256-aG6As3lslqXf6QcP+ntN05n3xyIdGoACopXbiLlUiJY=",
+        "lastModified": 1798425861,
+        "narHash": "sha256-9i2MFpSVP2mYbVzjQiSgRLXcdcXWWNgkEaM+/aQV8YQ=",
         "owner": "xavierandueza",
         "repo": "loops",
-        "rev": "b94b5ba9180ef6767e497db3047c728d4d87bffb",
+        "rev": "66510938dc698092728546dbad9ded1fcf08be64",
         "type": "github"
       },
       "original": {
