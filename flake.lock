@@ -16,6 +16,27 @@
         "type": "github"
       }
     },
+    "anthropic-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "work",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798425981,
+        "narHash": "sha256-wI/ph5Y1QfCR2VHx2r9qTMk5CFkeJRV9AE3DmnOgETE=",
+        "owner": "xavierandueza",
+        "repo": "anthropic-cli-nix",
+        "rev": "a8b8b08e3a2cf03f5a5a49a03c29d3cdc4c9c163",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xavierandueza",
+        "repo": "anthropic-cli-nix",
+        "type": "github"
+      }
+    },
     "anthropics-tap": {
       "flake": false,
       "locked": {
@@ -614,16 +635,17 @@
     },
     "work": {
       "inputs": {
+        "anthropic-cli": "anthropic-cli",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1794820878,
-        "narHash": "sha256-1Rih/lxFC/Pgtz0gXL9HRLFbXrt7qi90y8S7eg2fYcU=",
+        "lastModified": 1798426041,
+        "narHash": "sha256-Hv9Y2vXIVBmdYQiNRDRRcFm0HZhk3Gfw843SgORgFu4=",
         "owner": "xavierandueza",
         "repo": "work-nix",
-        "rev": "33419e39d62f15337781660d7e0a792522260f5e",
+        "rev": "e2c1b434a4c7ac388f2a3e9cc2977d9a26329b53",
         "type": "github"
       },
       "original": {
