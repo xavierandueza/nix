@@ -10,4 +10,6 @@
 
   # First NixOS release installed on this machine. Never change it.
   system.stateVersion = "26.05";
+
+  services.fwupd.enable = true;
 }
