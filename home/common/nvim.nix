@@ -355,10 +355,16 @@
         plugin = conform-nvim;
         type = "lua";
         config = ''
+          -- only the project's own formatter: the TypeScript LSP's style ignores its config
+          local js_formatters = { "oxfmt", "biome", stop_after_first = true, lsp_format = "never" }
           require("conform").setup({
             formatters_by_ft = {
               nix = { "nixfmt" },
               python = { "ruff_format" },
+              javascript = js_formatters,
+              javascriptreact = js_formatters,
+              typescript = js_formatters,
+              typescriptreact = js_formatters,
             },
             formatters = {
               -- prefer the project's pinned ruff so formatting matches its hooks/CI
@@ -366,10 +372,9 @@
                 command = require("conform.util").find_executable({ ".venv/bin/ruff" }, "ruff"),
               },
             },
-            format_on_save = {
-              timeout_ms = 2000,
-              lsp_format = "fallback",
-            },
+            -- set here, not in format_on_save, which would override js_formatters' "never"
+            default_format_opts = { lsp_format = "fallback" },
+            format_on_save = { timeout_ms = 2000 },
           })
         '';
       }
