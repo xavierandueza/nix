@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./foliate.nix
     ./hypr
     ./imv.nix
     ./nautilus.nix
