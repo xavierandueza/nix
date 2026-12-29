@@ -400,7 +400,6 @@
         statix
         deadnix
         nixd # Nix LSP (completion/hover/go-to-def, nixpkgs/flake-aware)
-        vtsls # TypeScript/JavaScript LSP (tsserver wrapper)
         oxlint # fast JS/TS linter (Rust); nvim-lint has a built-in parser for it
         ty # Python type checker/LSP (Astral); auto-discovers the project's .venv
         ruff # Python linter/formatter; fallback when a project has no .venv ruff
@@ -512,20 +511,18 @@
 
       local lsp_capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-      vim.lsp.config("vtsls", {
-        cmd = { "vtsls", "--stdio" },
+      vim.lsp.config("tsc", {
+        -- absolute path keeps this tsc from shadowing a project's own in :terminal
+        cmd = { "${pkgs.typescript}/bin/tsc", "--lsp", "--stdio" },
         filetypes = {
           "javascript",
           "javascriptreact",
           "typescript",
           "typescriptreact",
         },
-        root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+        -- .git first so a monorepo shares one server instead of one per package
+        root_markers = { ".git", "tsconfig.json", "jsconfig.json", "package.json" },
         capabilities = lsp_capabilities,
-        settings = {
-          -- raise tsserver's heap ceiling (MB) so large repos don't OOM
-          typescript = { tsserver = { maxTsServerMemory = 24576 } },
-        },
       })
 
       vim.lsp.config("nixd", {
@@ -559,7 +556,19 @@
         capabilities = lsp_capabilities,
       })
 
-      vim.lsp.enable({ "vtsls", "nixd", "ty", "ruff" })
+      vim.lsp.enable({ "tsc", "nixd", "ty", "ruff" })
+
+      -- nvim keeps servers alive with no buffers attached; the delay lets :e reattach first
+      vim.api.nvim_create_autocmd("LspDetach", {
+        callback = function(args)
+          vim.defer_fn(function()
+            local client = vim.lsp.get_client_by_id(args.data.client_id)
+            if client and vim.tbl_isempty(client.attached_buffers) then
+              client:stop()
+            end
+          end, 2000)
+        end,
+      })
 
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(args)
