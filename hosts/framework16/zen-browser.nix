@@ -30,6 +30,19 @@ in
             "e122b5d9-d385-4bf8-9971-e137809097d0" # No top sites
             "4ab93b88-151c-451b-a1b7-a1e0e28fa7f8" # No Sidebar Scroll
           ];
+          extensionButtons = {
+            nav-bar = [ "nordpassStandalone@nordsecurity.com" ];
+            unified-extensions-area = [
+              "uBlock0@raymondhill.net"
+              "{d7742d87-e61d-4b78-b8a1-b469842139fa}" # Vimium
+            ];
+          };
+          settings = {
+            # Keeps extension buttons inside the URL bar instead of spilling into a row below it
+            "zen.view.overflow-webext-toolbar-threshold" = 100;
+            # Extensions panel opens from the URL bar's site controls icon instead
+            "zen.theme.hide-unified-extensions-button" = true;
+          };
           search = {
             force = true; # Enforce declared search engines on each rebuild
             default = "ddg";
