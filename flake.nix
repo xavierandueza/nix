@@ -24,6 +24,12 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # Release tags pin the previous release, so follow the default branch.
+    pi-bolt = {
+      url = "github:opensec-git/Pi-Bolt";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     agents = {
       url = "github:xavierandueza/agents";
       flake = false;

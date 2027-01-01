@@ -510,6 +510,26 @@
         "type": "github"
       }
     },
+    "pi-bolt": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798627979,
+        "narHash": "sha256-W6PyVFqZWtO8Fg3W6jt73ciORbq9iHpxwk58+wWSpYI=",
+        "owner": "opensec-git",
+        "repo": "Pi-Bolt",
+        "rev": "782f3c669725e9e9a0b1957e756db4a0a64a9ec1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "opensec-git",
+        "repo": "Pi-Bolt",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agents": "agents",
@@ -526,6 +546,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_6",
         "nixpkgs-waybar": "nixpkgs-waybar",
+        "pi-bolt": "pi-bolt",
         "sops-nix": "sops-nix",
         "work": "work",
         "y3owk1n-tap": "y3owk1n-tap",

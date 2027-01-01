@@ -2,10 +2,11 @@
   pkgs,
   lib,
   config,
+  inputs,
   ...
 }:
 let
-  piBolt = pkgs.callPackage ../../packages/pi-bolt.nix { };
+  piBolt = pkgs.callPackage ../../packages/pi-bolt.nix { inherit inputs; };
 
   piPackages = [
     "npm:@narumitw/pi-stamp"
