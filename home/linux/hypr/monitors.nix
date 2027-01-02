@@ -11,19 +11,19 @@
 
       -- Monitors
       hl.monitor({
-        output = "eDP-1",
+        output = "",
         mode = "preferred",
         scale = "auto"
       })
 
       hl.monitor({
-        output = "DP-4",
+        output = "desc:Samsung Electric Company Odyssey G73SH",
         mode = "3840x2160@120.00",
         scale = "1.5"
       })
 
       hl.monitor({
-        output = "DP-3",
+        output = "desc:LG Electronics LG ULTRAFINE",
         mode = "preferred",
         scale = "1.6666666",
       })
